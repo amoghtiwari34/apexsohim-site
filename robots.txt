@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apexsohim.com/sitemap.xml
