@@ -241,3 +241,13 @@ h1 strong,h2 strong,.foot .big strong{font-family:var(--body);font-weight:600;le
 .hero h1 strong{display:block;font-size:.88em;line-height:1.08;margin-top:.08em}
 h3,.foot h4,.trio a,#layers li b,.steps b,.pin b{font-family:var(--body);font-weight:600}
 .trio a{font-size:18px}
+
+/* phone QA fixes */
+@media (max-width:960px){
+  .people b.mail{font-size:clamp(17px,5.4vw,24px)}
+  #menu{min-height:44px}.logo{display:flex;align-items:center;min-height:44px}
+  .trio a{display:flex;align-items:center;min-height:44px}
+  .foot .cols a,.foot .base a{display:flex;align-items:center;min-height:44px}
+  .hero-text{padding-bottom:0}.hero-text>p:not(.lead){margin-bottom:24px}.trio{margin-top:0}
+  .stage .copy{background:var(--navy)}
+}
