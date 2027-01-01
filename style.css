@@ -181,3 +181,44 @@ header{background:var(--navy)}
 .art{width:50%}
 @media (max-width:1200px) and (min-width:961px){.hero-text>*{max-width:46%}}
 @media (max-width:960px){.art{width:100%}.hero .hero-text{order:1}.hero .trio{order:2}}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  .hero-text>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero-text>:nth-child(2){animation-delay:.08s}.hero-text>:nth-child(3){animation-delay:.16s}.hero-text>:nth-child(4){animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}}
+  .art img{animation:breathe 9s ease-in-out infinite alternate}
+  @keyframes breathe{from{scale:1}to{scale:1.07}}
+  .art i{position:absolute;left:50%;top:50%;width:90px;aspect-ratio:1;border:3px solid var(--paper);border-radius:50%;translate:-50% -50%;animation:ripple 3.6s ease-out infinite;pointer-events:none}
+  .art i:nth-of-type(2){animation-delay:1.2s}.art i:nth-of-type(3){animation-delay:2.4s}
+  @keyframes ripple{from{transform:scale(1);opacity:1}to{transform:scale(7);opacity:0}}
+  .logo img{animation:rise .6s backwards}
+  .trio a,.trio span{animation:rise .6s .35s backwards}
+  .rv{opacity:0;translate:0 26px}
+  .rv.in{opacity:1;translate:0 0;transition:opacity .55s ease var(--d),translate .65s cubic-bezier(.2,.7,.2,1) var(--d),transform .25s ease-out}
+  .card img,.mosaic img{transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}
+  .card:not(.in) img,.mosaic figure:not(.in) img{scale:1.18}
+  .card:hover img,.mosaic figure:hover img{scale:1.08}
+  .client img{animation:bob 4s ease-in-out infinite alternate}
+  .client:nth-of-type(3) img{animation-delay:.5s}.client:nth-of-type(4) img{animation-delay:1s}
+  @keyframes bob{to{transform:translateY(-6px)}}
+}
+.art{overflow:hidden}
+.dock{display:none}
+@media (max-width:960px){
+  body{padding-bottom:72px}
+  .dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+  .dock a{display:flex;align-items:center;justify-content:center;min-height:50px;font-weight:600;text-decoration:none;background:var(--navy);color:var(--paper);border-radius:2px}
+  .dock a+a{background:var(--paper);color:var(--navy);border:2px solid var(--navy)}
+  .art{height:230px}
+  .hero{min-height:0;padding-bottom:0}
+  .hero h1{font-size:38px}
+  .hero-text .actions{display:none}
+  .trio{padding:18px 24px;gap:4px}
+  .cable.live{height:260vh}
+  .stage{height:calc(100svh - 72px)}
+  .mapbox{height:400px}
+  .card{min-height:380px}
+  .light,.contact,.fleet{padding:80px 0 56px}
+  .coverage{padding:80px 0 32px}
+}
